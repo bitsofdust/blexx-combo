@@ -328,8 +328,11 @@ body.house-devotion .bg-tint-overlay {
 
 /* State 1: Unsealed Flow Workspace HUD Grid */
 body.state-unsealed .workspace-grid {
-  grid-template-columns: 290px 1fr 340px;
-  gap: 20px;
+  grid-template-columns: 1fr 380px;
+  gap: 30px;
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 /* State 2: Sealed Sanctuary Central Focus Layout */

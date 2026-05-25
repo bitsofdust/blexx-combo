@@ -1329,8 +1329,8 @@ document.addEventListener('DOMContentLoaded', () => {
       inviteInstruction.textContent = activeHouse.inviteInstruction;
 
       // Update Steward Lore
-      stewardName.textContent = activeHouse.stewardName;
-      stewardDesc.textContent = activeHouse.stewardDesc;
+      if (stewardName) stewardName.textContent = activeHouse.stewardName;
+      if (stewardDesc) stewardDesc.textContent = activeHouse.stewardDesc;
 
       // Append terminal console logs
       appendLog(`HOUSE_SWITCH // REALM SHIFT TO HOUSE: ${selectedHouse.toUpperCase()}`);
