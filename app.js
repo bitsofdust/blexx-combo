@@ -1505,7 +1505,7 @@ Secure Hash: ${fullSecureHash}
 🔗 View my live animated Blexxing here:
 ${downloadURL}
 
-Generate your own digital Blexxing here: https://bitsofdust.github.io/blexx-gif/`
+Generate your own digital Blexxing here: https://bitsofdust.github.io/blexx-combo/`
           );
           emailGifLink.href = `mailto:?subject=${emailSubject}&body=${emailBody}`;
         });
@@ -1523,7 +1523,7 @@ Secure Hash: ${fullSecureHash}
 
 ⚡ [Tip: Drag and drop or copy-paste your downloaded Blexxing file directly into this email to share the pulsing animation!]
 
-Generate your own digital Blexxing here: https://bitsofdust.github.io/blexx-gif/`
+Generate your own digital Blexxing here: https://bitsofdust.github.io/blexx-combo/`
         );
         emailGifLink.href = `mailto:?subject=${emailSubject}&body=${emailBody}`;
       });
