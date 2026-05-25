@@ -70,6 +70,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const downloadGifLink = document.getElementById('download-gif-link');
   const emailGifLink = document.getElementById('email-gif-link');
 
+  // --- Premium Aesthetic Overhaul HUD Elements ---
+  const logsContainer = document.getElementById('terminal-logs');
+  const stewardName = document.getElementById('lore-steward-name');
+  const stewardDesc = document.getElementById('lore-steward-desc');
+
+  function appendLog(message, type = '') {
+    if (!logsContainer) return;
+    const row = document.createElement('div');
+    row.className = `log-row ${type}`;
+    row.textContent = message;
+    logsContainer.appendChild(row);
+    logsContainer.scrollTop = logsContainer.scrollHeight;
+  }
+
+  // Boot logs
+  appendLog("SYS_INIT // SYSTEM LOADED SUCCESSFULLY");
+  appendLog("REALM // BASE REALM ESTABLISHED");
+  appendLog("STEWARDS // WATCHERS ONLINE & ACTIVE");
+
   // --- Constants & Config ---
   const CANVAS_WIDTH = 500;
   const CANVAS_HEIGHT = 500;
@@ -82,10 +101,12 @@ document.addEventListener('DOMContentLoaded', () => {
       name: "CHANCE",
       title: "HOUSE OF CHANCE",
       themeClass: "house-chance",
-      colorGlow: "#00f3ff",
+      colorGlow: "#e5ff00",
       seedPrefix: "BX-CHNC",
       inviteQuote: `"The door is never where you left it. In the House of Chance, we do not build paths; we step into the wind."`,
       inviteInstruction: `Stop measuring the distance. Release your grip on the "how" and the "when." To capture your digital Blexxing, initiate the sealing ritual below.`,
+      stewardName: "GOLDEN CHANCE",
+      stewardDesc: "The sovereign of Chance. A cute, glossy golden chevron blob with expressive optical matrices, growing golden neon mushrooms. Guides navigators through high-variance events.",
       sigilData: [
         {
           id: "BNSH",
@@ -111,10 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
       name: "MANIFESTATION",
       title: "HOUSE OF MANIFESTATION",
       themeClass: "house-manifestation",
-      colorGlow: "#ffb700",
+      colorGlow: "#0055ff",
       seedPrefix: "BX-MNFS",
       inviteQuote: `"We do not seek what is already there. In the House of Manifestation, we draw the circle to hold the dream until it breathes."`,
       inviteInstruction: `Define your reality. Command the canvas of raw visual energy to crystallize your thoughts. Initiate the sealing ritual below to manifest your sigil.`,
+      stewardName: "CHROME MANIFEST",
+      stewardDesc: "The sovereign of Manifestation. A chrome circular robotic flower droid with pulsing blue glowing crystal blossoms. Translates radial intentions into physical crystal coordinates.",
       sigilData: [
         {
           id: "VSN",
@@ -140,10 +163,12 @@ document.addEventListener('DOMContentLoaded', () => {
       name: "DEVOTION",
       title: "HOUSE OF DEVOTION",
       themeClass: "house-devotion",
-      colorGlow: "#ff007f",
+      colorGlow: "#ff0055",
       seedPrefix: "BX-DVTN",
       inviteQuote: `"The anchor holds when the ground splits. In the House of Devotion, we lay the square foundation to stand against the storm."`,
       inviteInstruction: `Dedicate your energy. Lock down visual noise into rigid, unbreakable structural architecture. Initiate the sealing ritual below to anchor your devotions.`,
+      stewardName: "BRONZE DEVOTION",
+      stewardDesc: "The sovereign of Devotion. An absolute bronze metallic tower creature wearing a solid silver crown. Anchors your focus and structures your devotion against timelines' turbulence.",
       sigilData: [
         {
           id: "ANC",
@@ -1198,6 +1223,9 @@ document.addEventListener('DOMContentLoaded', () => {
     statusDot.classList.remove('pulsing');
     statusDot.classList.add('locked');
 
+    appendLog("SEALING_RITUAL // MATRIX VECTOR INITIATED");
+    appendLog("ENTROPY_FLOW // BINDING COHERENT FREQUENCIES");
+
     setTimeout(() => {
       isCollapsing = false;
       isCollapsed = true;
@@ -1216,7 +1244,7 @@ document.addEventListener('DOMContentLoaded', () => {
       receiptSigilDesc.textContent = chosenSigil.desc;
       receiptSigilDirective.textContent = chosenSigil.directive;
       receiptSeed.textContent = fullCode;
-      receiptHash.textContent = displayHash;
+      receiptHash.textContent = hash;
       
       const entropy = (95.00 + Math.random() * 4.99).toFixed(2);
       receiptEntropy.textContent = `${entropy}% VARIANCE`;
@@ -1228,6 +1256,14 @@ document.addEventListener('DOMContentLoaded', () => {
       cardReceipt.classList.remove('hidden');
 
       statusText.textContent = "BX SECURE SEAL";
+
+      // Transition to sealed body theme
+      document.body.className = `state-sealed house-${currentHouse}`;
+
+      // Append terminal console logs
+      appendLog(`SEAL_SECURED // SIGIL COLLAPSE: ${chosenSigil.name}`);
+      appendLog(`CRYPT_SEED // CODE: ${fullCode}`);
+      appendLog(`SECURE_HASH // HASH: ${hash.substring(0, 16)}...`);
 
     }, 850);
   });
@@ -1246,6 +1282,13 @@ document.addEventListener('DOMContentLoaded', () => {
     statusText.classList.remove('locked');
     statusDot.classList.add('pulsing');
     statusDot.classList.remove('locked');
+
+    // Transition back to unsealed base-realm theme
+    document.body.className = `state-unsealed house-${currentHouse}`;
+
+    // Append logs
+    appendLog("UNSEAL_PATTERN // RE-ESTABLISHING ENTROPY FLOW");
+    appendLog("REALM // RE-CONNECTED TO BASE REALM NODES");
   });
 
   /**
@@ -1274,7 +1317,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.target.classList.add('active');
 
       // 3. Set body class selector to trigger CSS transitions
-      document.body.className = HOUSE_CONFIG[selectedHouse].themeClass;
+      document.body.className = `state-unsealed ${HOUSE_CONFIG[selectedHouse].themeClass}`;
 
       // 4. Update memory parameters
       currentHouse = selectedHouse;
@@ -1284,6 +1327,14 @@ document.addEventListener('DOMContentLoaded', () => {
       hudHouseTitle.textContent = activeHouse.title;
       inviteQuote.textContent = activeHouse.inviteQuote;
       inviteInstruction.textContent = activeHouse.inviteInstruction;
+
+      // Update Steward Lore
+      stewardName.textContent = activeHouse.stewardName;
+      stewardDesc.textContent = activeHouse.stewardDesc;
+
+      // Append terminal console logs
+      appendLog(`HOUSE_SWITCH // REALM SHIFT TO HOUSE: ${selectedHouse.toUpperCase()}`);
+      appendLog(`STEWARD // ${activeHouse.stewardName} CONNECTED`);
     });
   });
 
@@ -1292,6 +1343,7 @@ document.addEventListener('DOMContentLoaded', () => {
   btnGif.addEventListener('click', async () => {
     if (!isCollapsed) return;
 
+    appendLog("GIF_COMPILER // INITIATING ANIMATION CARD GENERATION", "cyan-text");
     cardReceipt.classList.add('hidden');
     cardProcessing.classList.remove('hidden');
     
@@ -1299,11 +1351,12 @@ document.addEventListener('DOMContentLoaded', () => {
     loaderPercent.textContent = '0%';
     loaderStatus.textContent = 'PREPARING MATRIX FRAMEWORKS...';
 
-    await delay(700);
+    await delay(1200);
 
     loaderProgressBar.style.width = '15%';
     loaderPercent.textContent = '15%';
     loaderStatus.textContent = 'CAPTURING GEOMETRIC CYCLES...';
+    appendLog("GIF_COMPILER // CAPTURING ACTIVE STATE DYNAMIC GEOMETRY");
 
     const offscreen = document.createElement('canvas');
     offscreen.width = 400;
@@ -1329,7 +1382,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Glitch frame overlay for tech aesthetic
       if (f === 5 || f === 12) {
         octx.globalCompositeOperation = 'screen';
-        octx.fillStyle = `rgba(${currentHouse === 'chance' ? '0, 243, 255' : currentHouse === 'manifestation' ? '255, 183, 0' : '255, 0, 127'}, 0.45)`;
+        octx.fillStyle = `rgba(${currentHouse === 'chance' ? '229, 255, 0' : currentHouse === 'manifestation' ? '0, 85, 255' : '255, 0, 85'}, 0.45)`;
         octx.fillRect(3, 0, 400, 400);
         octx.fillStyle = 'rgba(255, 0, 85, 0.45)';
         octx.fillRect(-3, 0, 400, 400);
@@ -1361,15 +1414,17 @@ document.addEventListener('DOMContentLoaded', () => {
       frameImages.push(offscreen.toDataURL('image/png'));
     }
 
-    await delay(800);
+    await delay(1500);
 
     loaderProgressBar.style.width = '35%';
     loaderPercent.textContent = '35%';
     loaderStatus.textContent = 'COMPILING ENCODERS...';
+    appendLog("GIF_COMPILER // RENDER MATRIX COMPLETE. INITIALIZING ENCODERS.");
 
-    await delay(600);
+    await delay(1200);
 
     loaderStatus.textContent = 'COMPILING MULTI-THREAD WORKERS...';
+    appendLog("GIF_COMPILER // ENCODING SIGIL LOOP via BROWSER WORKER");
 
     gifshot.createGIF({
       images: frameImages,
@@ -1380,11 +1435,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const computedPercent = Math.min(90, Math.round(35 + progressPercent * 55));
         loaderProgressBar.style.width = `${computedPercent}%`;
         loaderPercent.textContent = `${computedPercent}%`;
+        if (progressPercent > 0.5 && loaderStatus.textContent !== 'COMPILING FRAME BUFFERS...') {
+          loaderStatus.textContent = 'COMPILING FRAME BUFFERS...';
+          appendLog("GIF_COMPILER // STITCHING FRAME BUFFERS");
+        }
       }
     }, (obj) => {
       if (obj.error) {
         console.error('GIF Generation Error:', obj.error);
         alert(`Compilation Error: ${obj.error}`);
+        appendLog(`SYSTEM_ERROR // COMPILATION FAILURE: ${obj.error}`, "magenta-text");
         
         cardProcessing.classList.add('hidden');
         cardReceipt.classList.remove('hidden');
@@ -1394,6 +1454,8 @@ document.addEventListener('DOMContentLoaded', () => {
       loaderProgressBar.style.width = '95%';
       loaderPercent.textContent = '95%';
       loaderStatus.textContent = 'PUBLISHING TO SECURE ARCHIVE...';
+      appendLog("GIF_COMPILER // ENCODING COMPLETE. PRE-RENDERING EXPORT CARD.");
+      appendLog("FIREBASE_STORAGE // RESOLVING SECURE UPLOAD CHANNEL");
 
       gifPreview.src = obj.image;
       downloadGifLink.href = obj.image;
@@ -1403,8 +1465,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const storageRef = ref(storage, `blexxings/${seedCode}.gif`);
       
       uploadString(storageRef, obj.image, 'data_url').then((snapshot) => {
+        appendLog("FIREBASE_STORAGE // TRANSLATION UPLOAD SUCCESSFUL");
         getDownloadURL(snapshot.ref).then((downloadURL) => {
-          console.log("GIF successfully uploaded to Storage:", downloadURL);
+          appendLog("FIRESTORE_DB // WRITING METADATA TO DECENTRALIZED LEDGER");
           
           // 2. Write metadata document to Firestore database
           const blexxingData = {
@@ -1422,10 +1485,14 @@ document.addEventListener('DOMContentLoaded', () => {
           };
           
           addDoc(collection(db, "blexxings"), blexxingData).then((docRef) => {
-            console.log("Document successfully written with ID:", docRef.id);
+            appendLog(`FIRESTORE_DB // CONFIRMED. ENTRY_ID: ${docRef.id.substring(0, 8)}...`);
+            appendLog("GLOBAL_FEED // DISPATCHING STATE SYNCHRONIZATION", "cyan-text");
             // Trigger real-time feed load
             loadGlobalFeed();
-          }).catch(err => console.error("Error writing document to Firestore:", err));
+          }).catch(err => {
+            console.error("Error writing document to Firestore:", err);
+            appendLog("SYSTEM_ERROR // FIRESTORE DOCUMENT WRITE FAILED", "magenta-text");
+          });
           
           // 3. Update the Email pre-filled body to link directly to the hosted animated GIF!
           const emailSubject = encodeURIComponent(`My Digital Blexxing - House of ${activeHouse.name}`);
@@ -1444,6 +1511,7 @@ Generate your own digital Blexxing here: https://bitsofdust.github.io/blexx-gif/
         });
       }).catch(err => {
         console.error("Firebase Storage Upload Failed:", err);
+        appendLog("SYSTEM_ERROR // STORAGE TRANSACTION REJECTED", "magenta-text");
         
         // Fallback: If Firebase fails, still configure the mailto link without the hosted URL
         const emailSubject = encodeURIComponent(`My Digital Blexxing - House of ${activeHouse.name}`);
@@ -1465,12 +1533,13 @@ Generate your own digital Blexxing here: https://bitsofdust.github.io/blexx-gif/
         loaderProgressBar.style.width = '100%';
         loaderPercent.textContent = '100%';
         loaderStatus.textContent = 'COMPILATION COMPLETE!';
+        appendLog("GIF_COMPILER // ENGINE TRANSACTION COMPLETED SUCCESSFULLY", "cyan-text");
         
         setTimeout(() => {
           cardProcessing.classList.add('hidden');
           cardExport.classList.remove('hidden');
-        }, 1200);
-      }, 800);
+        }, 1600);
+      }, 1500);
     });
   });
 
@@ -1484,38 +1553,56 @@ Generate your own digital Blexxing here: https://bitsofdust.github.io/blexx-gif/
     const q = query(collection(db, "blexxings"), orderBy("timestamp", "desc"), limit(3));
     getDocs(q).then((querySnapshot) => {
       const feedContainer = document.getElementById('feed-container');
-      if (!feedContainer) return;
-      feedContainer.innerHTML = '';
+      const treeFeedList = document.getElementById('tree-feed-list');
+      
+      if (feedContainer) feedContainer.innerHTML = '';
+      if (treeFeedList) treeFeedList.innerHTML = '';
       
       if (querySnapshot.empty) {
-        feedContainer.innerHTML = '<div class="feed-placeholder font-mono">NO CRYPTOGRAPHIC ARCHIVES SEALED YET. BIND THE PATTERN.</div>';
+        if (feedContainer) feedContainer.innerHTML = '<div class="feed-placeholder font-mono">NO CRYPTOGRAPHIC ARCHIVES SEALED YET. BIND THE PATTERN.</div>';
+        if (treeFeedList) treeFeedList.innerHTML = '<li><span class="tree-leaf font-mono"><span class="tree-icon">📜</span>INIT_STANDBY</span></li>';
         return;
       }
       
       querySnapshot.forEach((doc) => {
         const data = doc.data();
-        const card = document.createElement('div');
-        const houseColorClass = data.house === 'chance' ? 'chance-text' : data.house === 'manifestation' ? 'amber-text' : 'magenta-text';
-        const houseAccentColor = data.house === 'chance' ? '#00f3ff' : data.house === 'manifestation' ? '#ffb700' : '#ff007f';
         
-        card.className = 'feed-card glass-sub-panel';
-        card.innerHTML = `
-          <div class="feed-card-header font-mono">
-            <span class="feed-house ${houseColorClass}">HOUSE: ${data.house.toUpperCase()}</span>
-            <span class="feed-location font-mono">[${data.location || 'SECURE NODE'}]</span>
-            <span class="feed-time">${data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleTimeString() : 'RECENT'}</span>
-          </div>
-          <div class="feed-card-body">
-            <div class="feed-thumbnail-wrapper">
-              <img src="${data.gifUrl}" alt="${data.sigilName}" class="feed-thumbnail" style="border-color: ${houseAccentColor}">
+        // 1. Bottom Global Feed card
+        if (feedContainer) {
+          const card = document.createElement('div');
+          const houseColorClass = data.house === 'chance' ? 'chance-text' : data.house === 'manifestation' ? 'amber-text' : 'magenta-text';
+          const houseAccentColor = data.house === 'chance' ? '#e5ff00' : data.house === 'manifestation' ? '#0055ff' : '#ff0055';
+          
+          card.className = 'feed-card glass-sub-panel';
+          card.innerHTML = `
+            <div class="feed-card-header font-mono">
+              <span class="feed-house ${houseColorClass}">HOUSE: ${data.house.toUpperCase()}</span>
+              <span class="feed-location font-mono">[${data.location || 'SECURE NODE'}]</span>
+              <span class="feed-time">${data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleTimeString() : 'RECENT'}</span>
             </div>
-            <div class="feed-meta font-mono">
-              <div class="feed-sigil">${data.sigilName}</div>
-              <div class="feed-seed">${data.fulfillmentCode}</div>
+            <div class="feed-card-body">
+              <div class="feed-thumbnail-wrapper">
+                <img src="${data.gifUrl}" alt="${data.sigilName}" class="feed-thumbnail" style="border-color: ${houseAccentColor}">
+              </div>
+              <div class="feed-meta font-mono">
+                <div class="feed-sigil">${data.sigilName}</div>
+                <div class="feed-seed">${data.fulfillmentCode}</div>
+              </div>
             </div>
-          </div>
-        `;
-        feedContainer.appendChild(card);
+          `;
+          feedContainer.appendChild(card);
+        }
+
+        // 2. Left-column folder tree list item sync
+        if (treeFeedList) {
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <span class="tree-leaf font-mono">
+              <span class="tree-icon">📜</span>${data.fulfillmentCode}
+            </span>
+          `;
+          treeFeedList.appendChild(li);
+        }
       });
     }).catch(err => {
       console.error("Error loading feed:", err);
